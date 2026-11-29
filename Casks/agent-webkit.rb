@@ -1,6 +1,6 @@
 cask "agent-webkit" do
-  version "0.2.5"
-  sha256 "81f89fc9b6c18223666a78103aaa709ec4f6a8eb5909fc2569643b7f5d05268c"
+  version "0.2.6"
+  sha256 "b8845b5b1a91514072306a74d3cd756bc8cddc8960092ac6bdce77e80e9e39b4"
 
   url "https://github.com/viko16/agent-webkit/releases/download/v#{version}/AgentWebKit-v#{version}-macos-arm64.zip"
   name "Agent WebKit"
