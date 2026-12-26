@@ -1,6 +1,6 @@
 cask "whistle-menubar" do
-  version "0.4.0"
-  sha256 "88c074fa79a7310202a2c3975938e6f719cd814be84cca9da6e073642f65bb15"
+  version "0.4.1"
+  sha256 "062c49887c0b0d515af18955c5cb94079e718e74b0dfd8988edf3156221dd336"
 
   url "https://github.com/viko16/whistle-menubar/releases/download/v#{version}/whistle-menubar-v#{version}-macos-ARM64.zip"
   name "Whistle Menubar"
