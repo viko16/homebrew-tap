@@ -12,5 +12,9 @@ cask "blood-notes" do
 
   app "Blood Notes.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-drs", "com.apple.quarantine", "{{appdir}}/Blood Notes.app"]
+  end
+
   uninstall quit: "app.bloodnotes.editor"
 end

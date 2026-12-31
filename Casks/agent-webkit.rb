@@ -13,5 +13,9 @@ cask "agent-webkit" do
   app "Agent WebKit.app"
   binary "#{appdir}/Agent WebKit.app/Contents/MacOS/awb"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-drs", "com.apple.quarantine", "{{appdir}}/Agent WebKit.app"]
+  end
+
   uninstall quit: "local.agent-webkit.browser"
 end

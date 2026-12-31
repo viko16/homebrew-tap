@@ -12,5 +12,9 @@ cask "whistle-menubar" do
 
   app "whistle-menubar.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-drs", "com.apple.quarantine", "{{appdir}}/whistle-menubar.app"]
+  end
+
   uninstall quit: "com.viko16.whistle-menubar"
 end
