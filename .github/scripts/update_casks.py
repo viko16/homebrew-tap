@@ -36,4 +36,5 @@ def update_cask(repo, archive):
 
 
 update_cask("agent-webkit", "AgentWebKit-{tag}-macos-arm64.zip")
+update_cask("blood-notes", "Blood-Notes-macOS-arm64.zip")
 update_cask("whistle-menubar", "whistle-menubar-{tag}-macos-ARM64.zip")
