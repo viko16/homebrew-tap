@@ -14,8 +14,8 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 15
     steps:
-      - name: Install both casks from the public tap
-        run: brew install --cask viko16/tap/agent-webkit viko16/tap/whistle-menubar
+      - name: Install all casks from the public tap
+        run: brew install --cask viko16/tap/agent-webkit viko16/tap/blood-notes viko16/tap/whistle-menubar
       - name: Start Agent WebKit through the CLI
         run: |
           test -L "$(command -v awb)"
@@ -27,6 +27,15 @@ jobs:
           done
           awb status --socket /tmp/awb-install.sock
           awb shutdown --all --socket /tmp/awb-install.sock
+      - name: Launch Blood Notes
+        run: |
+          test -d '/Applications/Blood Notes.app'
+          '/Applications/Blood Notes.app/Contents/MacOS/BloodNotes' &
+          notes_pid=$!
+          sleep 3
+          kill -0 "$notes_pid"
+          kill -TERM "$notes_pid"
+          wait "$notes_pid" || test "$?" -eq 143
       - name: Launch Whistle Menubar
         run: |
           /Applications/whistle-menubar.app/Contents/MacOS/whistle-menubar &
@@ -38,7 +47,8 @@ jobs:
       - name: Uninstall and check artifacts
         if: ${{ !cancelled() }}
         run: |
-          brew uninstall --cask agent-webkit whistle-menubar
+          brew uninstall --cask agent-webkit blood-notes whistle-menubar
           test ! -e '/Applications/Agent WebKit.app'
+          test ! -e '/Applications/Blood Notes.app'
           test ! -e /Applications/whistle-menubar.app
           test ! -L "$(brew --prefix)/bin/awb"
