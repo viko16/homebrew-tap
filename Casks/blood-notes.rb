@@ -1,6 +1,6 @@
 cask "blood-notes" do
-  version "0.2.0"
-  sha256 "12c38e2b40a07385c0c495b432ae4261b8be8572a4c67e6e184712f231a04dcf"
+  version "0.2.1"
+  sha256 "e808da8813334e805dca79985a8b4a4bff09ecde0606696b69fef9a59249d26c"
 
   url "https://github.com/viko16/blood-notes/releases/download/v#{version}/Blood-Notes-macOS-arm64.zip"
   name "Blood Notes"
